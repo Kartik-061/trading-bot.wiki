@@ -1,4 +1,3 @@
-# Statistical Methodology
 
 Most retail "trading bot" projects run one backtest, see a positive number, and 
 call it a working strategy. That's not proof of anything — it could easily be noise.
