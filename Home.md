@@ -12,5 +12,5 @@ or does it just look good on one lucky backtest?
 - [Known Limitations](Known-Limitations) — honest trade-offs and what's not solved yet
 
 ## Quick Links
-- [Live Demo](strat-guardian-ui.lovable.app)
+- [Live Demo](https://strat-guardian-ui.lovable.app/)
 - [Backend Repo](https://github.com/Kartik-061/trading-bot)
