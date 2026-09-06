@@ -4,11 +4,14 @@
 
 Alpha Terminal (React, built in Lovable, synced to GitHub)
 |
-| REST API — two auth mechanisms:
+| 
+REST API — two auth mechanisms:
 | - X-API-Key header for public pages (Research, Backtest Lab, Screener)
 | - Authorization: Bearer <JWT> for per-user pages (Dashboard, Live Bot, Trade History)
 v
+
 FastAPI backend (Render, Docker, auto-deploys on push to main)
+
 |
 +--> Angel One SmartAPI — live prices (data-only, never places real orders)
 |
