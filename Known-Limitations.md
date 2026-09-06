@@ -1,12 +1,8 @@
+# Known Limitations
 
-- **Data source is `yfinance`** (free, unofficial) — no SLA, occasionally 
-  rate-limited by Yahoo. Production would need a paid broker API (Angel One, 
-  Zerodha Kite Connect) with guaranteed rate limits.
-- **Paper trading only** — no live capital connected, by design, until the 
-  strategy has more validation.
-- **Single-user-scale price polling** — each active user's bot polls Yahoo 
-  independently; would need a shared price cache before scaling to hundreds 
-  of concurrent users.
-- **Survivorship bias in the default universe** — the hardcoded stock list is 
-  today's large/mid-caps, which weren't all large-caps 5 years ago. A proper 
-  historical universe would need point-in-time constituent data.
+- **Paper trading only** — no live capital connected, by design, until the strategy has more validation.
+- **Single-user-scale price polling** — each active user's bot polls the price feed independently; would need a shared price cache before scaling to hundreds of concurrent users.
+- **Survivorship bias in the default universe** — the hardcoded stock list reflects today's large/mid-caps, which weren't all large-caps 5 years ago. A fully rigorous historical backtest would need point-in-time constituent data.
+- **Strategy price history isn't persisted across restarts** — each restart starts the RSI calculation from a completely empty price history, so it takes roughly 3 weeks of daily decisions after any restart before RSI can produce a real (non-`None`) signal again. Portfolio state (cash/positions) does persist across restarts; the strategy's own internal indicator state currently does not.
+- **Rejected orders aren't logged** — if a BUY signal is blocked (e.g. the 5-concurrent-position cap is already reached, or available cash is insufficient), the rejection is silent. It looks identical in the logs to a normal HOLD decision, even though the strategy genuinely decided to trade. Worth adding explicit logging for this case.
+- **No fundamentals from the live feed** — Angel One's SmartAPI has no fundamentals endpoint, so P/E, market cap, and sector data still come from yfinance, kept only for that purpose.
